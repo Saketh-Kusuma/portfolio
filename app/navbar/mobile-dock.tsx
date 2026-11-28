@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { dockItems } from "@/app/content/nav";
 import { cn } from "@/lib/utils";
+import { ModeToggle } from "@/components/ui/mode-toggle";
 
 /** How long a tapped label lingers before fading. */
 const TIP_MS = 1200;
@@ -87,6 +88,8 @@ const MobileDock = () => {
             </Link>
           );
         })}
+        <div aria-hidden="true" className="h-3.5 w-px bg-foreground/15" />
+        <ModeToggle className="flex-0 shrink-0 h-10 w-10 rounded-full" iconClassName="h-5 w-5" divider={false} />
       </nav>
     </div>
   );

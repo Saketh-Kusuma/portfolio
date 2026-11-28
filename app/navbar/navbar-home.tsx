@@ -2,7 +2,7 @@
 import { Link } from "next-view-transitions";
 import { motion } from "motion/react";
 import { useState } from "react";
-import { ModeToggle } from "@/components/theme-toggle";
+import { ModeToggle } from "@/components/ui/mode-toggle";
 import { navItems } from "@/app/content/nav";
 
 const NavbarHome = () => {
@@ -35,7 +35,7 @@ const NavbarHome = () => {
         ))}
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="hidden sm:flex items-center gap-2">
         <ModeToggle />
       </div>
     </nav>
