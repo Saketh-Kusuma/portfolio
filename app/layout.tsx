@@ -201,7 +201,6 @@ export default function RootLayout({
             attribute="class"
             defaultTheme="light"
             enableSystem
-            disableTransitionOnChange
           >
             <main className="flex-1 flex flex-col w-full">{children}</main>
 

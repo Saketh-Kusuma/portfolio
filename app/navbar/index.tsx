@@ -11,7 +11,7 @@ import {
 } from "motion/react";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ModeToggle } from "@/components/theme-toggle";
+import { ModeToggle } from "@/components/ui/mode-toggle";
 import { navItems } from "@/app/content/nav";
 
 function getWidthRange(vw: number): [string, string] {
@@ -95,7 +95,8 @@ const Navbar = () => {
         <div className="hidden sm:flex items-center">
           {navItems.map((item, index) => {
             const isActive = pathname === item.href;
-            const showLine = hovered === index || (hovered === null && isActive);
+            const showLine =
+              hovered === index || (hovered === null && isActive);
             return (
               <Link
                 className={`relative px-3 py-1.5 text-sm transition-colors ${showLine ? "text-primary" : "text-secondary hover:text-primary"}`}
@@ -116,7 +117,7 @@ const Navbar = () => {
             );
           })}
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="hidden sm:flex items-center gap-2 shrink-0">
           <ModeToggle />
         </div>
       </motion.nav>
