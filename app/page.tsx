@@ -35,7 +35,7 @@ export default function Home() {
                 className="rounded-full"
               />
               <div className="flex flex-col">
-                <h1 className="text-2xl text-primary dark:text-white font-medium font-serif">
+                <h1 className="text-2xl text-primary dark:text-white font-bold font-serif">
                   Saketh Kusuma
                 </h1>
                 {/* <h2 className="text-secondary text-sm">Software engineer</h2> */}
