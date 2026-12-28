@@ -9,7 +9,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <Container className="min-h-full flex flex-col bg-neutral-100 dark:bg-neutral-800">
+    <Container className="min-h-full flex flex-col bg-background">
       <Navbar />
       {children}
     </Container>

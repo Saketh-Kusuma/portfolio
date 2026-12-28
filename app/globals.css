@@ -58,7 +58,7 @@
 }
 
 .dark {
-  --background: oklch(0.269 0 0);         /* neutral-800 */
+  --background: #0f0e0e;
   --foreground: oklch(0.97 0 0);          /* neutral-100 */
 
   --primary: oklch(0.97 0 0);             /* neutral-100 */
@@ -137,6 +137,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
+  --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
   --font-family-serif: var(--font-serif);
 }
 

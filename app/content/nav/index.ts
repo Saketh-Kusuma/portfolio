@@ -8,11 +8,16 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/** Destinations for the desktop navbars. Home is reached via the avatar there. */
-export const navItems = [
-  { title: "About", href: "/about" },
+/** Primary desktop header links. */
+export const primaryNavItems = [
+  { title: "Home", href: "/" },
   { title: "Projects", href: "/projects" },
   { title: "Experience", href: "/experience" },
+];
+
+/** Secondary desktop header links nested under the More menu. */
+export const moreNavItems = [
+  { title: "About", href: "/about" },
   { title: "Blog", href: "/blog" },
   { title: "Contact", href: "/contact" },
 ];

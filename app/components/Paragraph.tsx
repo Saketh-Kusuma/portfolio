@@ -10,7 +10,7 @@ const Paragraph = ({ children, className }: ParagraphProps) => {
   return (
     <p
       className={cn(
-        "text-secondary text-sm max-w-lg dark:text-neutral-200",
+        "text-secondary text-sm leading-[1.55] text-pretty max-w-lg dark:text-neutral-200",
         className,
       )}
     >

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist, Playfair_Display } from "next/font/google";
+import { Quicksand, Poppins } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -9,17 +9,12 @@ import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import Script from "next/script";
 
-const geist = Geist({
+const quicksand = Quicksand({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-quicksand",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
-
-const playfairDisplay = Playfair_Display({
+const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
@@ -151,10 +146,9 @@ export default function RootLayout({
         className={cn(
           "h-full",
           "antialiased",
-          inter.className,
-          "font-sans",
-          geist.variable,
-          playfairDisplay.variable,
+          quicksand.className,
+          quicksand.variable,
+          poppins.variable,
         )}
       >
         {/* The bottom padding reserves room for the fixed mobile dock. It lives on
@@ -164,7 +158,7 @@ export default function RootLayout({
             sitting underneath the dock. */}
         <body
           className={cn(
-            "relative min-h-full flex flex-col bg-neutral-100 dark:bg-neutral-800",
+            "relative min-h-full flex flex-col bg-background",
             "pb-[calc(4.75rem+env(safe-area-inset-bottom))] sm:pb-0",
           )}
         >
@@ -197,11 +191,7 @@ export default function RootLayout({
               }),
             }}
           />
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            enableSystem
-          >
+          <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
             <main className="flex-1 flex flex-col w-full">{children}</main>
 
             <Footer />
