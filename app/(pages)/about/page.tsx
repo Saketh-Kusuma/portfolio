@@ -1,5 +1,4 @@
 import Container from "../../components/Container";
-import Image from "next/image";
 import Timeline from "@/app/components/Timeline";
 import { timeline } from "@/app/content/timeline";
 import PageHeading from "@/app/components/PageHeading";

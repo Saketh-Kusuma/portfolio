@@ -1,127 +1,126 @@
 "use client";
-import Image from "next/image";
-import avatarHero from "../avatar-hero1.webp";
-import Container from "../components/Container";
+
+import type { CSSProperties } from "react";
 import { Link } from "next-view-transitions";
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useTransform,
-} from "motion/react";
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { ChevronDown } from "lucide-react";
+import { motion } from "motion/react";
 import { ModeToggle } from "@/components/ui/mode-toggle";
-import { navItems } from "@/app/content/nav";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { moreNavItems, primaryNavItems } from "@/app/content/nav";
+import { cn } from "@/lib/utils";
+import SignatureLogo from "./SignatureLogo";
 
-function getWidthRange(vw: number): [string, string] {
-  if (vw < 640) return ["90%", "88%"];
-  if (vw < 768) return ["95%", "70%"];
-  if (vw < 1024) return ["85%", "70%"];
-
-  return ["52%", "48%"];
+function isRouteActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 const Navbar = () => {
-  const [hovered, setHovered] = useState<number | null>(null);
   const pathname = usePathname();
-  const { scrollY } = useScroll();
-  const [shadow, setShadow] = useState(false);
-  const y = useTransform(scrollY, [0, 100], [0, 10]);
-  const [[widthStart, widthEnd], setWidthRange] = useState<[string, string]>([
-    "96%",
-    "88%",
-  ]);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const update = () => {
-      const vw = window.innerWidth;
-      setIsMobile(vw < 640);
-      setWidthRange(getWidthRange(vw));
-    };
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  const width = useTransform(scrollY, [0, 100], [widthStart, widthEnd]);
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setShadow(latest > 10);
-  });
+  const isMoreActive = moreNavItems.some((item) =>
+    isRouteActive(pathname, item.href),
+  );
 
   return (
-    <Container>
-      {/* Below `sm` the navbar is `absolute`, not pinned — the mobile dock is the
-          only docked bar there, so this one scrolls away with the page. The
-          scroll-driven width/shadow/y are gated off to match: a pill that grew a
-          shadow and then immediately slid off-screen just reads as a glitch. */}
-      <motion.nav
-        style={{
-          boxShadow: !isMobile && shadow ? "var(--shadow-aceternity)" : "none",
-          width: isMobile ? "100%" : width,
-          y: isMobile ? 0 : y,
-        }}
-        transition={{ duration: 0.3, ease: "linear" }}
-        className={`${!isMobile && shadow ? "rounded-4xl bg-neutral-200 dark:bg-neutral-900" : ""} absolute sm:fixed inset-x-0 top-0 z-100 mx-auto mt-2 flex w-full max-w-4xl min-w-fit items-center justify-between gap-3 px-3 py-2`}
+    // `absolute` below `sm` so this scrolls away with the page — the mobile dock
+    // is the only docked bar there.
+    <nav className="absolute sm:fixed top-0 left-0 right-0 mx-auto z-100 max-w-4xl w-full px-8 md:px-20 py-3.5 sm:py-4 flex items-center justify-between bg-background/85 backdrop-blur-md">
+      <Link
+        href="/"
+        aria-label="Saketh Kusuma — go to home"
+        className="relative shrink-0 rounded-md transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        {/* `animate`, not `whileInView`: this navbar is `absolute` below `sm`, so it
-            scrolls out of view and back in — whileInView replayed the entrance on
-            every scroll back to the top. It's above the fold on load anyway. */}
-        <motion.div
-          className="shrink-0"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.3,
-            delay: 0.2,
-            ease: "linear",
-          }}
-        >
-          <Link href={"/"}>
-            <Image
-              src={avatarHero}
-              width={100}
-              height={100}
-              alt="avatar"
-              preload
-              placeholder="blur"
-              sizes="40px"
-              className="h-10 w-10 shrink-0 rounded-full object-cover"
-            />
-          </Link>
-        </motion.div>
+        <SignatureLogo />
+      </Link>
 
-        <div className="hidden sm:flex items-center">
-          {navItems.map((item, index) => {
-            const isActive = pathname === item.href;
-            const showLine =
-              hovered === index || (hovered === null && isActive);
+      <div className="flex items-center gap-1 shrink-0">
+        <div className="hidden sm:flex items-center gap-1 shrink-0">
+          {primaryNavItems.map((item) => {
+            const isActive = isRouteActive(pathname, item.href);
             return (
               <Link
-                className={`relative px-3 py-1.5 text-sm transition-colors ${showLine ? "text-primary" : "text-secondary hover:text-primary"}`}
+                key={item.href}
                 href={item.href}
-                key={index}
-                onMouseEnter={() => setHovered(index)}
-                onMouseLeave={() => setHovered(null)}
+                aria-current={isActive ? "page" : undefined}
+                className={cn(
+                  "relative px-3 py-1.5 text-sm transition-colors",
+                  isActive
+                    ? "font-medium text-primary"
+                    : "text-secondary hover:text-primary",
+                )}
               >
-                {showLine && (
+                <span>{item.title}</span>
+                {isActive && (
                   <motion.span
                     layoutId="nav-active-line"
-                    className="pointer-events-none absolute inset-x-3 bottom-0 h-px bg-black dark:bg-white"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-3 bottom-0.5 h-px bg-primary"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
-                <span>{item.title}</span>
               </Link>
             );
           })}
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className={cn(
+                "group relative inline-flex items-center gap-1 rounded-sm px-3 py-1.5 text-sm transition-colors duration-[var(--duration-quick)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
+                isMoreActive
+                  ? "font-medium text-primary"
+                  : "text-secondary hover:text-primary",
+              )}
+            >
+              <span>More</span>
+              <ChevronDown
+                aria-hidden="true"
+                className="size-3.5 opacity-75 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-data-popup-open:rotate-180 motion-reduce:transition-none"
+              />
+              {isMoreActive && (
+                <motion.span
+                  layoutId="nav-active-line"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-3 bottom-0.5 h-px bg-primary"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                />
+              )}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" sideOffset={8} className="min-w-32">
+              {moreNavItems.map((item, index) => {
+                const isItemActive = isRouteActive(pathname, item.href);
+                return (
+                  <DropdownMenuItem
+                    key={item.href}
+                    render={<Link href={item.href} />}
+                    aria-current={isItemActive ? "page" : undefined}
+                    style={{ "--item-index": index } as CSSProperties}
+                    className={cn(
+                      "cursor-pointer",
+                      isItemActive && "font-medium text-primary",
+                    )}
+                  >
+                    {item.title}
+                  </DropdownMenuItem>
+                );
+              })}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
-        <div className="hidden sm:flex items-center gap-2 shrink-0">
-          <ModeToggle />
-        </div>
-      </motion.nav>
-    </Container>
+
+        <ModeToggle
+          divider={false}
+          className="-mr-2 sm:mr-0 sm:ml-2"
+          buttonClassName="-my-1.5 size-9 rounded-full sm:my-0 sm:size-7"
+          iconClassName="size-5 sm:size-4"
+        />
+      </div>
+    </nav>
   );
 };
 

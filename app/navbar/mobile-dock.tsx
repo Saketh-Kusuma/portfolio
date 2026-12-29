@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { dockItems } from "@/app/content/nav";
 import { cn } from "@/lib/utils";
-import { ModeToggle } from "@/components/ui/mode-toggle";
 
 /** How long a tapped label lingers before fading. */
 const TIP_MS = 1200;
@@ -37,10 +36,11 @@ const MobileDock = () => {
      expose that reserved strip as dead space at the end of the page. */
   return (
     <div className="sm:hidden fixed inset-x-0 bottom-0 z-100 pb-[env(safe-area-inset-bottom)]">
-      <nav
-        aria-label="Primary"
-        className="mx-auto mb-3 flex w-4/5 items-center justify-between gap-0 min-[360px]:gap-0.5 rounded-full border border-border bg-card/80 p-1.5 shadow-[var(--shadow-aceternity)] backdrop-blur-md"
-      >
+      <div className="mx-auto max-w-4xl px-8">
+        <nav
+          aria-label="Primary"
+          className="mb-3 flex w-full items-center justify-between gap-0 min-[360px]:gap-0.5 rounded-full border border-border bg-card/80 p-1.5 shadow-[var(--shadow-aceternity)] backdrop-blur-md"
+        >
         {dockItems.map((item) => {
           const active = isActiveHref(pathname, item.href);
           const Icon = item.icon;
@@ -50,6 +50,7 @@ const MobileDock = () => {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
+              data-sound={active ? undefined : "select"}
               onClick={() => showTip(item.href)}
               className="relative flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full"
             >
@@ -88,9 +89,8 @@ const MobileDock = () => {
             </Link>
           );
         })}
-        <div aria-hidden="true" className="h-3.5 w-px bg-foreground/15" />
-        <ModeToggle className="flex-0 shrink-0 h-10 w-10 rounded-full" iconClassName="h-5 w-5" divider={false} />
-      </nav>
+        </nav>
+      </div>
     </div>
   );
 };

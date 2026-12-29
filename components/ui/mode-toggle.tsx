@@ -73,7 +73,18 @@ function ModeToggleIcon({ clipPathId, className }: { clipPathId: string; classNa
   );
 }
 
-function ModeToggle({ className, iconClassName, divider = true, ...props }: { className?: string; iconClassName?: string; divider?: boolean } & Omit<React.ComponentProps<"button">, "className">) {
+function ModeToggle({
+  className,
+  buttonClassName,
+  iconClassName,
+  divider = true,
+  ...props
+}: {
+  className?: string;
+  buttonClassName?: string;
+  iconClassName?: string;
+  divider?: boolean;
+} & Omit<React.ComponentProps<"button">, "className">) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
   const clipPathId = React.useId();
@@ -95,7 +106,7 @@ function ModeToggle({ className, iconClassName, divider = true, ...props }: { cl
   };
 
   return (
-    <div className={cn("flex items-center", className)}>
+    <div className={cn("flex items-center justify-center", className)}>
       {divider && (
         <div aria-hidden="true" className="h-3.5 w-px bg-foreground/15" />
       )}
@@ -104,10 +115,12 @@ function ModeToggle({ className, iconClassName, divider = true, ...props }: { cl
         data-slot="mode-toggle"
         disabled={!mounted}
         aria-label="Toggle theme"
+        aria-pressed={mounted ? resolvedTheme === "dark" : false}
         className={cn(
           "flex size-7 items-center justify-center text-foreground/80 transition-colors",
           "hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
           "disabled:pointer-events-none disabled:opacity-50",
+          buttonClassName,
         )}
         onClick={toggleTheme}
         {...props}

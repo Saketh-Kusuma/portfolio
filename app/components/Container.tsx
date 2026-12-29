@@ -11,7 +11,7 @@ const Container = ({
   return (
     <div
       className={cn(
-        "max-w-4xl w-full bg-neutral-100 dark:bg-neutral-800 mx-auto",
+        "max-w-4xl w-full bg-background mx-auto",
         className,
       )}
     >

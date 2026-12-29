@@ -18,11 +18,11 @@
   --primary: oklch(0.269 0 0);            /* neutral-800 — main text / solid fills */
   --primary-foreground: oklch(0.985 0 0); /* neutral-50  — text on primary */
 
-  --secondary: oklch(0.556 0 0);          /* neutral-500 — muted text */
+  --secondary: oklch(0.439 0 0);          /* neutral-600 — muted text */
   --secondary-foreground: oklch(0.269 0 0);
 
   --muted: oklch(0.922 0 0);              /* neutral-200 */
-  --muted-foreground: oklch(0.556 0 0);   /* neutral-500 */
+  --muted-foreground: oklch(0.439 0 0);   /* neutral-600 */
 
   --accent: oklch(0.922 0 0);             /* neutral-200 — hover surfaces */
   --accent-foreground: oklch(0.269 0 0);
@@ -55,10 +55,41 @@
 
   --shadow-aceternity:
     0px 2px 3px -1px rgba(0, 0, 0, 0.1), 0px 1px 0px 0px rgba(25, 28, 33, 0.02), 0px 0px 0px 1px rgba(25, 28, 33, 0.08);
+
+  /* transitions-polish motion tokens */
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-slow: 400ms;
+  --duration-very-slow: 500ms;
+
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: ease-in-out;
+  --ease-out: ease-out;
+  --ease-linear: linear;
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);
+
+  --distance-micro: 4px;
+  --distance-small: 6px;
+  --distance-base: 8px;
+  --distance-medium: 12px;
+  --distance-large: 30px;
+
+  --scale-large: 0.96;
+  --scale-medium: 0.97;
+  --scale-small: 0.98;
+  --scale-tiny: 0.99;
+
+  --blur-small: 2px;
+  --blur-medium: 3px;
+  --blur-large: 8px;
 }
 
 .dark {
-  --background: oklch(0.269 0 0);         /* neutral-800 */
+  --background: #0f0e0e;
   --foreground: oklch(0.97 0 0);          /* neutral-100 */
 
   --primary: oklch(0.97 0 0);             /* neutral-100 */
@@ -137,6 +168,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
+  --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
   --font-family-serif: var(--font-serif);
 }
 
@@ -158,6 +190,11 @@
     color: var(--color-foreground);
   }
 
+  a {
+    text-underline-position: from-font;
+    text-decoration-thickness: from-font;
+  }
+
   /* Keep native UI (scrollbars, form controls) theme-aware. */
   :root {
     color-scheme: light;
@@ -167,26 +204,62 @@
   }
 }
 
-/* Theme-toggle view transition — see components/ui/animated-theme-toggler.tsx.
-   Every rule here is scoped to the toggler's own `data-magicui-theme-vt` flag:
-   unscoped (as the shadcn registry ships them) they would also strip the
-   crossfade from `next-view-transitions` page navigations, which animate the
-   same root pseudo-elements. */
-html[data-magicui-theme-vt="active"]::view-transition-old(root),
-html[data-magicui-theme-vt="active"]::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+/* Origin-aware dropdown open/close — aligned to transitions-polish tokens */
+[data-slot="dropdown-menu-content"] {
+  transform-origin: var(--transform-origin);
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    transform var(--duration-fast) var(--ease-smooth-out),
+    opacity var(--duration-fast) var(--ease-smooth-out);
+  will-change: transform, opacity;
 }
 
-/* The incoming theme is revealed by a JS clip-path animation on
-   ::view-transition-new. Pinning the collapsed shape in CSS keeps it hidden
-   between the snapshot and the frame that animation actually starts on. */
-html[data-magicui-theme-vt="active"]::view-transition-new(root) {
-  clip-path: var(--magicui-theme-vt-clip-from, circle(0%));
+[data-slot="dropdown-menu-content"][data-starting-style] {
+  opacity: 0;
+  transform: scale(var(--scale-medium));
 }
 
-/* Keep the transition group alive for as long as that clip-path animation runs
-   — the UA default is 0.25s, shorter than the duration we pass the component. */
-html[data-magicui-theme-vt="active"]::view-transition-group(root) {
-  animation-duration: var(--magicui-theme-toggle-vt-duration, 400ms);
+[data-slot="dropdown-menu-content"][data-ending-style] {
+  opacity: 0;
+  transform: scale(var(--scale-tiny));
+  pointer-events: none;
+  transition:
+    transform var(--duration-quick) var(--ease-smooth-out),
+    opacity var(--duration-quick) var(--ease-smooth-out);
+}
+
+[data-slot="dropdown-menu-content"][data-instant] {
+  transition-duration: 0ms;
+}
+
+[data-slot="dropdown-menu-content"] [data-slot="dropdown-menu-item"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    transform var(--duration-fast) var(--ease-smooth-out),
+    opacity var(--duration-fast) var(--ease-smooth-out),
+    background-color var(--duration-quick) var(--ease-out),
+    color var(--duration-quick) var(--ease-out);
+  transition-delay:
+    calc(var(--item-index, 0) * var(--duration-stagger)),
+    calc(var(--item-index, 0) * var(--duration-stagger)),
+    0ms,
+    0ms;
+}
+
+[data-slot="dropdown-menu-content"][data-starting-style] [data-slot="dropdown-menu-item"] {
+  opacity: 0;
+  transform: translateY(var(--distance-micro));
+}
+
+[data-slot="dropdown-menu-content"][data-ending-style] [data-slot="dropdown-menu-item"] {
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-content"] [data-slot="dropdown-menu-item"] {
+    transition: none !important;
+  }
 }

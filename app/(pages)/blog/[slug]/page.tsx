@@ -31,7 +31,7 @@ export default async function BlogPage({ params }: Props) {
 
   return (
     <Container className="flex-1 w-full px-8 md:px-20 pt-20 pb-8">
-      <article className="prose dark:prose-invert max-w-none">
+      <article className="prose dark:prose-invert max-w-[60ch]">
         <BlogContent />
       </article>
     </Container>
