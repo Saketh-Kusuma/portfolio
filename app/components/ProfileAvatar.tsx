@@ -126,10 +126,10 @@ export default function ProfileAvatar() {
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 inline-flex -translate-x-1/2 origin-bottom items-center justify-center rounded-md bg-popover px-2.5 py-1 text-xs font-medium whitespace-nowrap text-popover-foreground shadow-md ring-1 ring-border transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          "pointer-events-none absolute -bottom-2.5 left-1/2 z-20 inline-flex -translate-x-1/2 origin-top items-center justify-center rounded-md bg-popover px-2.5 py-1 text-xs font-medium whitespace-nowrap text-popover-foreground shadow-md ring-1 ring-border transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           showHint || showTapTip
             ? "translate-y-0 scale-100 opacity-100"
-            : "translate-y-1 scale-95 opacity-0 group-hover/avatar:translate-y-0 group-hover/avatar:scale-100 group-hover/avatar:opacity-100 group-has-focus-visible/avatar:translate-y-0 group-has-focus-visible/avatar:scale-100 group-has-focus-visible/avatar:opacity-100",
+            : "-translate-y-1 scale-95 opacity-0 group-hover/avatar:translate-y-0 group-hover/avatar:scale-100 group-hover/avatar:opacity-100 group-has-focus-visible/avatar:translate-y-0 group-has-focus-visible/avatar:scale-100 group-has-focus-visible/avatar:opacity-100",
         )}
       >
         <TextMorph plugins={MORPH_PLUGINS} ease={MORPH_EASE}>

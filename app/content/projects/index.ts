@@ -9,6 +9,20 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Interview Prep",
+    src: "/projects/interviewprep-thumbnail.png",
+    description:
+      "A full-stack interview preparation tracker that helps users organize concepts, track topic progress, set learning statuses, and maintain quick cheat-sheet notes.",
+    href: "https://interviewprepjava.vercel.app/",
+    tags: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "Firebase(Authentication)",
+      "PlSQL",
+    ],
+  },
+  {
     title: "Wonder World Adventure Hub",
     src: "/projects/wonder-world-thumbnail.webp",
     description:
@@ -23,19 +37,5 @@ export const projects: Project[] = [
       "A developer matchmaking platform using React and Node.js/Express.js with JWT-secured REST APIs for registration, authentication.",
     href: "https://linkdevs.vercel.app/signup",
     tags: ["React", "Node.js", "Express.js", "JWT"],
-  },
-  {
-    title: "Interview Prep",
-    src: "/projects/interviewprep-thumbnail.png",
-    description:
-      "A full-stack interview preparation tracker that helps users organize concepts, track topic progress, set learning statuses, and maintain quick cheat-sheet notes.",
-    href: "https://interviewprepjava.vercel.app/",
-    tags: [
-      "React",
-      "Node.js",
-      "Express.js",
-      "Firebase(Authentication)",
-      "PlSQL",
-    ],
   },
 ];
