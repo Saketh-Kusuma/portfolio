@@ -132,6 +132,10 @@ export const metadata: Metadata = {
    values — without it the mobile dock sits under the iOS home indicator. */
 export const viewport: Viewport = {
   viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0e0e" },
+  ],
 };
 
 export default function RootLayout({
