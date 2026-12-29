@@ -19,19 +19,19 @@ const Footer = () => {
         >
           <HugeiconsIcon
             icon={Linkedin01Icon}
-            className="h-4 w-4 text-neutral-500 hover:text-neutral-700 dark:text-neutral-200 dark:hover:text-neutral-300"
+            className="h-4 w-4 text-secondary hover:text-primary transition-colors"
           />{" "}
         </Link>
         <Link target="_blank" href="https://github.com/Saketh-Kusuma">
           <HugeiconsIcon
             icon={Github}
-            className="h-4 w-4 text-neutral-500 dark:text-neutral-200  hover:text-neutral-700 dark:hover:text-neutral-300"
+            className="h-4 w-4 text-secondary hover:text-primary transition-colors"
           />
         </Link>
         <Link target="_blank" href="https://leetcode.com/u/sakethsunny65/">
           <HugeiconsIcon
             icon={LeetcodeIcon}
-            className="h-4 w-4 text-neutral-500 dark:text-neutral-200  hover:text-neutral-700 dark:hover:text-neutral-300"
+            className="h-4 w-4 text-secondary hover:text-primary transition-colors"
           />
         </Link>
       </div>

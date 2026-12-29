@@ -54,7 +54,7 @@ const MediaCard = ({
       <div className="pt-3">
         {/* Keep the title on --primary in both themes: no dark:text-neutral-100
             override, since --primary already resolves to neutral-100 in dark. */}
-        <Heading className="flex items-center gap-1 text-primary font-semibold tracking-tight text-sm sm:text-base font-serif">
+        <Heading className="flex items-center gap-1 text-primary font-medium leading-[1.3] tracking-tight text-sm sm:text-base font-serif text-balance">
           {title}
           {external && (
             <ArrowUpRight className="h-3.5 w-3.5 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-60 group-hover:translate-x-0" />
@@ -63,7 +63,7 @@ const MediaCard = ({
         {meta && (
           <p className="text-secondary text-xs mt-1">{meta}</p>
         )}
-        <p className="text-secondary text-xs sm:text-sm mt-1 leading-relaxed">
+        <p className="text-secondary text-xs sm:text-sm mt-1 leading-relaxed text-pretty">
           {description}
         </p>
       </div>

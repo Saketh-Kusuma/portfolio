@@ -20,7 +20,7 @@ export default function HomeSection({
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 md:mb-5">
         <h2
           id={id}
-          className="text-xl sm:text-2xl font-medium leading-[1.25] tracking-[-0.015em] text-heading font-serif text-balance"
+          className="text-xl sm:text-2xl font-semibold leading-[1.25] tracking-[-0.015em] text-heading font-serif text-balance"
         >
           {title}
         </h2>

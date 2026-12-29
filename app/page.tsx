@@ -1,12 +1,9 @@
-import Image from "next/image";
-import coverHero from "../public/Misty Mountain Valley with Ruined Waterfalls.png";
 import ProfileAvatar from "./components/ProfileAvatar";
 import Container from "./components/Container";
 import Projects from "./components/Projects";
 import LandingBlogs from "./components/Landing-Blogs";
 import { Link } from "next-view-transitions";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import Navbar from "./navbar";
 import Paragraph from "./components/Paragraph";
 import FadeUp from "./components/FadeUp";
 import { Suspense } from "react";
@@ -20,22 +17,9 @@ import Age from "./components/Age";
 export default function Home() {
   return (
     <div>
-      <Navbar />
       <div className="flex-1 w-full flex flex-col">
         <Container className="flex-1 space-y-8 px-8 pt-16 pb-8 md:space-y-10 md:pt-20 md:pb-10 md:px-20">
           <FadeUp>
-            <div className="relative w-full h-40 sm:h-48 md:h-56 overflow-hidden rounded-lg">
-              <Image
-                src={coverHero}
-                alt="Misty monochrome mountain valley cover"
-                fill
-                preload
-                placeholder="blur"
-                sizes="(max-width: 896px) 100vw, 736px"
-                className="object-cover object-center"
-              />
-            </div>
-
             <div className="mt-6 flex items-center gap-4 sm:gap-5 pb-2">
               <ProfileAvatar />
               <div className="flex flex-col">
@@ -47,7 +31,7 @@ export default function Home() {
                 </p>
                 <Link
                   href="/contact"
-                  className="text-secondary/80 dark:text-neutral-400 text-xs sm:text-sm hover:text-primary transition-colors w-fit"
+                  className="text-secondary text-xs sm:text-sm hover:text-primary transition-colors w-fit"
                 >
                   <Age /> Telangana, India
                 </Link>

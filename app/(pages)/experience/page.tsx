@@ -70,14 +70,14 @@ export default function ExperiencePage() {
               <div className="border rounded-lg p-4 sm:p-6 md:p-8 hover:border-foreground/20 transition-colors duration-300">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 mb-4 sm:mb-6">
                   <div className="min-w-0">
-                    <h3 className="text-base sm:text-lg font-semibold text-primary dark:text-neutral-200 font-serif">
+                    <h3 className="text-base sm:text-lg font-medium leading-[1.3] text-primary dark:text-neutral-200 font-serif text-balance">
                       {exp.company}
                     </h3>
-                    <p className="text-xs sm:text-sm text-primary dark:text-neutral-200 opacity-60 mt-0.5">
+                    <p className="text-xs sm:text-sm text-secondary mt-0.5">
                       {exp.role}
                     </p>
                   </div>
-                  <span className="text-xs text-primary dark:text-neutral-200 opacity-70 whitespace-nowrap sm:pt-1">
+                  <span className="text-xs text-secondary whitespace-nowrap sm:pt-1">
                     {exp.period}
                   </span>
                 </div>
@@ -101,7 +101,7 @@ export default function ExperiencePage() {
                           <polyline points="22 4 12 14.01 9 11.01" />
                         </svg>
                       </span>
-                      <p className="text-xs sm:text-sm leading-relaxed text-primary dark:text-neutral-200">
+                      <p className="text-xs sm:text-sm leading-relaxed text-pretty max-w-[62ch] text-primary dark:text-neutral-200">
                         {highlight}
                       </p>
                     </div>
@@ -112,7 +112,7 @@ export default function ExperiencePage() {
                   {exp.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="text-[10px] sm:text-xs px-2 sm:px-3 py-1 sm:py-1.5 rounded border border-border text-primary dark:text-neutral-200 hover:border-foreground/30 transition-colors"
+                      className="text-xs px-2 sm:px-3 py-1 sm:py-1.5 rounded border border-border text-primary dark:text-neutral-200 hover:border-foreground/30 transition-colors"
                     >
                       {tech}
                     </span>
@@ -134,14 +134,14 @@ export default function ExperiencePage() {
             <FadeUp key={index} delay={0.1 + index * 0.05}>
               <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-4 py-2 sm:py-3 border-b border-border/50 last:border-0">
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-primary dark:text-neutral-200 font-serif">
+                  <h3 className="text-base font-medium leading-[1.3] text-primary dark:text-neutral-200 font-serif text-balance">
                     {edu.degree}
-                  </p>
+                  </h3>
                   <Paragraph className="text-xs mt-0.5">
                     {edu.institution} · {edu.location}
                   </Paragraph>
                 </div>
-                <span className="text-xs text-primary dark:text-neutral-200 whitespace-nowrap opacity-70">
+                <span className="text-xs text-secondary whitespace-nowrap">
                   {edu.period}
                 </span>
               </div>

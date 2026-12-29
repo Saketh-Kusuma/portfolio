@@ -9,13 +9,7 @@ interface TimelineData {
   description: string;
 }
 
-const TimelineItem = ({
-  item,
-  index,
-}: {
-  item: TimelineData;
-  index: number;
-}) => {
+const TimelineItem = ({ item }: { item: TimelineData }) => {
   const ref = useRef<HTMLLIElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -39,13 +33,13 @@ const TimelineItem = ({
 
       {/* Content */}
       <motion.div style={{ opacity, x }}>
-        <time className="text-xs font-medium text-secondary dark:text-neutral-200 tracking-wide uppercase mb-1 block">
+        <time className="text-xs font-medium text-secondary dark:text-neutral-200 tracking-[0.05em] uppercase mb-1 block">
           {item.date}
         </time>
-        <h3 className="text-base font-semibold text-heading mb-1 font-serif">
+        <h3 className="text-base font-medium leading-[1.3] text-heading mb-1 font-serif text-balance">
           {item.title}
         </h3>
-        <p className="text-sm font-normal leading-relaxed text-secondary dark:text-neutral-400">
+        <p className="text-sm font-normal leading-relaxed text-pretty max-w-[62ch] text-secondary">
           {item.description}
         </p>
       </motion.div>
@@ -78,7 +72,7 @@ const Timeline = ({ data }: { data: TimelineData[] }) => {
         />
 
         {data.map((timeLineData, index) => (
-          <TimelineItem key={index} item={timeLineData} index={index} />
+          <TimelineItem key={index} item={timeLineData} />
         ))}
       </ol>
     </div>

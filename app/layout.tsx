@@ -5,9 +5,11 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import Footer from "./navbar/Footer";
 import MobileDock from "./navbar/mobile-dock";
+import Navbar from "./navbar";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import Script from "next/script";
+import SoundListener from "./components/SoundListener";
 
 const quicksand = Quicksand({
   subsets: ["latin"],
@@ -192,6 +194,8 @@ export default function RootLayout({
             }}
           />
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+            <Navbar />
+
             <main className="flex-1 flex flex-col w-full">{children}</main>
 
             <Footer />
@@ -204,6 +208,7 @@ export default function RootLayout({
               mobileOffset={{ bottom: "6rem" }}
             />
           </ThemeProvider>
+          <SoundListener />
         </body>
       </html>
     </ViewTransitions>
